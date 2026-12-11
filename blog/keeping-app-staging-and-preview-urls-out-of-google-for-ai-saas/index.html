@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Keeping Your App, Staging and Preview URLs Out of Google (AI SaaS Guide) — Plinth</title>
+<meta name="description" content="How AI/SaaS founders stop app screens, staging sites and preview deployments from being indexed, without accidentally blocking the marketing pages that earn signups."/>
+<meta property="og:title" content="Keeping Your App, Staging and Preview URLs Out of Google (AI SaaS Guide) — Plinth"/>
+<meta property="og:description" content="How AI/SaaS founders stop app screens, staging sites and preview deployments from being indexed, without accidentally blocking the marketing pages that earn signups."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/keeping-app-staging-and-preview-urls-out-of-google-for-ai-saas/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/keeping-app-staging-and-preview-urls-out-of-google-for-ai-saas/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">5 min read · 2026-12-05</span>
+    <h1 class="post-title">Keeping Your App, Staging and Preview URLs Out of Google (AI SaaS Guide)</h1>
+    <div class="prose">
+<p>Most SaaS indexing problems are not about getting pages in. They are about keeping the wrong pages out. AI products tend to ship fast, with preview deployments for every pull request, a staging site, a logged-in app, shared output links and a docs site, all on domains that Google can reach. When these leak into the index, they create duplicate content, expose unfinished copy and dilute the signals your real marketing pages need.</p>
+
+<h2>Know the four kinds of URL you need to control</h2>
+<ul>
+  <li><strong>Production marketing pages:</strong> home, features, pricing, blog, docs. These should be indexed.</li>
+  <li><strong>The logged-in app:</strong> dashboards, settings, project views. These should not be indexed.</li>
+  <li><strong>Staging and preview deployments:</strong> copies of your site on temporary or internal hostnames. These must never be indexed.</li>
+  <li><strong>User-generated or shared pages:</strong> public share links for outputs. These are a judgment call, decided page type by page type.</li>
+</ul>
+
+<h2>Use the right tool for each job</h2>
+<p>Two mechanisms get confused constantly, and mixing them up is the most common mistake.</p>
+<p><strong>robots.txt controls crawling, not indexing.</strong> If you block a URL in robots.txt, Google cannot fetch it, so it cannot see a noindex tag on that page. A blocked URL that other sites link to can still appear in results, with no description. Use robots.txt to save crawl effort on areas that have no search value at all, such as internal API paths.</p>
+<p><strong>noindex controls indexing.</strong> Send it as a <code>&lt;meta name="robots" content="noindex"&gt;</code> tag or, better for non-HTML files and for whole environments, as an <code>X-Robots-Tag: noindex</code> HTTP header. For noindex to work, the page must remain crawlable.</p>
+<p>The practical rule: to remove something from the index, allow crawling and serve noindex. To prevent access entirely, use authentication.</p>
+
+<h2>Staging and preview environments: lock them, don't just tag them</h2>
+<p>A noindex header on staging is a good seatbelt, but the strongest protection is access control. Put staging and preview deployments behind HTTP basic auth, SSO or your hosting provider's deployment protection. A page that returns a login wall or a 401 will not be indexed, and a human cannot stumble onto it either.</p>
+<p>Then add the seatbelt anyway. Configure your deployment so that any non-production hostname automatically sends <code>X-Robots-Tag: noindex, nofollow</code>. Drive this from an environment variable such as the deployment environment name, not from a file someone has to remember to edit. The goal is that a new preview environment is safe by default.</p>
+
+<h2>The classic launch-day disaster</h2>
+<p>Teams often block everything with <code>Disallow: /</code> in staging robots.txt, then copy that file to production during a launch. The site quietly drops out of search. Prevent it with two habits:</p>
+<ol>
+  <li>Generate robots.txt per environment instead of committing one shared file.</li>
+  <li>Add a post-deploy check that fetches production <code>/robots.txt</code> and fails the release if it contains <code>Disallow: /</code> for all user agents, or if the homepage returns a noindex header or tag.</li>
+</ol>
+<p>The reverse mistake is equally common: a noindex tag left in the production template after a redesign. The same automated check catches it.</p>
+
+<h2>Separate the app from the marketing site</h2>
+<p>If your product lives at <code>app.yourdomain.com</code> and marketing lives at <code>yourdomain.com</code>, treat them as different properties. Serve noindex headers on every response from the app host except the public pages you deliberately want found, such as a login page if you want branded search to find it. Add both hosts to Search Console so you can see what Google has discovered on each.</p>
+<p>If the app lives under a path like <code>/app/</code>, apply the header to that path prefix at your server or CDN layer. Doing it centrally is more reliable than expecting every framework route to add its own tag.</p>
+
+<h2>Share links and generated outputs</h2>
+<p>AI products often create public links to generated documents, reports or images. Decide deliberately. If these pages are thin, personal or near-duplicate, default them to noindex and let users opt in to being discoverable. Indexing thousands of low-value generated pages can drag down how Google views the whole domain. If some outputs are genuinely useful, such as public templates, allow those types only and keep their quality high.</p>
+
+<h2>Cleaning up what already leaked</h2>
+<ol>
+  <li>Search Google for <code>site:yourdomain.com</code> and for your staging and preview hostnames, and note anything that should not be there.</li>
+  <li>Protect the environment with authentication, or serve noindex while leaving it crawlable.</li>
+  <li>Use the Search Console Removals tool for urgent temporary removal. It hides URLs for roughly six months, so it is a stopgap, not the fix.</li>
+  <li>For duplicate copies of live pages, set a canonical tag pointing at the production URL, or redirect the preview URL to production if there is no reason for it to be reachable.</li>
+  <li>Re-check after a few weeks. Removal is not instant, and Google must recrawl each URL to see the change.</li>
+</ol>
+
+<h2>A short weekly habit</h2>
+<p>Open the Pages report in Search Console and scan the "Indexed" and "Excluded by noindex tag" groups. Unexpected URLs in the first group mean something leaked. A sudden drop in marketing pages in the first group, with a rise in the second, means a noindex slipped into production. Ten minutes a week is enough to catch both before they cost you traffic.</p>
+
+<p>If you are tightening the technical side of your marketing site, the Ranked AI SEO landing kit is a useful reference layout for a clean, crawlable page structure. Whatever template you use, verify the live robots.txt, headers and canonical tags yourself before you launch.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/ranked-ai-seo-landing.jpeg" alt="Ranked — AI SEO &amp; Content Optimization Landing Kit" width="560" height="315"/>
+      <div><h3>Ranked — AI SEO &amp; Content Optimization Landing Kit</h3><p class="muted">A sharp, results-driven landing page for AI SEO and content optimization copilot products.</p>
+      <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Keeping Your App, Staging and Preview URLs Out of Google (AI SaaS Guide)","description":"How AI/SaaS founders stop app screens, staging sites and preview deployments from being indexed, without accidentally blocking the marketing pages that earn signups.","datePublished":"2026-12-05","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>
