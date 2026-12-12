@@ -152,11 +152,13 @@ https://danieldigitalproductscom-cloud.github.io/demo/ballast-ai-model-routing-l
 https://danieldigitalproductscom-cloud.github.io/demo/lookout-ai-competitive-intelligence-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/listing-ai-catalog-enrichment-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/sable-ai-browser-agent-landing/
+https://danieldigitalproductscom-cloud.github.io/demo/lucid-ai-text-to-sql-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/nebula-ai-saas-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/ledger-fintech-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/pulse-mobile-app-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/waitlist-launch-kit/
 https://danieldigitalproductscom-cloud.github.io/demo/atrium-agency-landing/
+https://danieldigitalproductscom-cloud.github.io/blog/paid-search-landing-pages-for-ai-saas-message-match-and-quality-score/
 https://danieldigitalproductscom-cloud.github.io/blog/measuring-seo-in-a-zero-click-world-for-ai-saas-founders/
 https://danieldigitalproductscom-cloud.github.io/blog/powered-by-badges-and-embeddable-widgets-as-a-backlink-channel-for-ai-saas/
 https://danieldigitalproductscom-cloud.github.io/blog/expert-quotes-and-journalist-queries-for-ai-saas-founders-earning-links-without-a-pr-firm/
