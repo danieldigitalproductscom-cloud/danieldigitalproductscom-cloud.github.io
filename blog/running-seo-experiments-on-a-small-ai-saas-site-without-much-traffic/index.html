@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Running SEO Experiments on a Small AI SaaS Site (Without Much Traffic) — Plinth</title>
+<meta name="description" content="How to test title, content, and internal-link changes when you only get a few hundred clicks a month: page grouping, before/after windows, and honest ways to read noisy results."/>
+<meta property="og:title" content="Running SEO Experiments on a Small AI SaaS Site (Without Much Traffic) — Plinth"/>
+<meta property="og:description" content="How to test title, content, and internal-link changes when you only get a few hundred clicks a month: page grouping, before/after windows, and honest ways to read noisy results."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/running-seo-experiments-on-a-small-ai-saas-site-without-much-traffic/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/running-seo-experiments-on-a-small-ai-saas-site-without-much-traffic/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">5 min read · 2026-12-13</span>
+    <h1 class="post-title">Running SEO Experiments on a Small AI SaaS Site (Without Much Traffic)</h1>
+    <div class="prose">
+<p>Big sites run SEO split tests across thousands of similar pages. You probably have a dozen pages that matter and a few hundred clicks a month. That does not mean you should guess. It means you need a lighter method that is honest about noise. This guide covers one that works for early-stage AI and SaaS sites.</p>
+
+<h2>Why classic A/B testing does not work for SEO</h2>
+<p>You cannot show Google two versions of the same URL and compare. Search engines see one version, and rankings move for reasons unrelated to your change: competitors publish, algorithms update, seasonality shifts demand. So SEO testing is about controlling for those outside forces as best you can, not about statistical certainty. Treat results as evidence that shifts your confidence, not proof.</p>
+
+<h2>Step 1: Write the hypothesis before you touch the page</h2>
+<p>A usable hypothesis names the page, the change, the metric, and the expected direction. For example: "Rewriting the title on /features/summaries to lead with the query phrase will raise click-through rate from about 2 percent to 3 percent within four weeks, with average position unchanged." Writing this down stops you from declaring victory on whatever metric happened to improve.</p>
+
+<h2>Step 2: Pick the right metric for the change</h2>
+<p>Match the metric to the lever you pulled:</p>
+<ul>
+<li><strong>Title or meta description edits:</strong> click-through rate, filtered to the page's main queries. Position should stay roughly flat; if it moves a lot, something else is happening.</li>
+<li><strong>Content expansion or restructuring:</strong> impressions and average position for the target query group, plus the number of distinct queries the page appears for.</li>
+<li><strong>Internal link additions:</strong> position and impressions on the page receiving the links.</li>
+<li><strong>Page speed or layout changes:</strong> engagement and conversion in your analytics, since rankings respond slowly.</li>
+</ul>
+
+<h2>Step 3: Use a control group, even a tiny one</h2>
+<p>The single most useful upgrade over plain before/after is a control. Group your comparable pages, for example your use-case pages, into two sets of similar size and traffic. Change only one set. If both sets rise by 15 percent after an algorithm update, your change gets no credit. If the changed set rises 25 percent and the control rises 5, you have something worth believing. With only six or eight pages, pair them by similarity (same template, similar impressions) and flip a coin to decide which of each pair gets the change.</p>
+
+<h2>Step 4: Choose windows that fit your volume</h2>
+<p>Low-traffic pages need longer windows. A page with 30 clicks a week produces noise that swamps a small improvement, so compare at least four weeks before to four weeks after, and prefer whole weeks to avoid weekday bias. Wait until the page has been recrawled; check the last crawl date in the URL Inspection tool and request indexing after you publish the edit. Do not run overlapping tests on the same page, because you will not know which change did what.</p>
+
+<h2>Step 5: Pull the data cleanly</h2>
+<p>In Search Console, open the Performance report, filter by page, and export queries for both windows. Compare the same set of queries across both periods rather than totals, because new low-volume queries can inflate impressions while hurting average position. Annotate your own log with the date, the exact change, and a link to the previous version. A shared spreadsheet with columns for page, hypothesis, change date, metric before, metric after, control result, and decision is enough.</p>
+
+<h2>What counts as a real result</h2>
+<p>Use a simple rule of thumb: require the change to beat the control, move in the direction you predicted, and persist for at least two consecutive weeks. For click-through rate, also check that impressions did not collapse, since a title that ranks lower can look better on CTR while losing traffic. If you only have one page and no control, say so in your notes and lower the weight you give the outcome.</p>
+
+<h2>Good first experiments for AI SaaS sites</h2>
+<ul>
+<li>Lead the title with the exact query phrase, then the brand, instead of the other way around.</li>
+<li>Add a concise, direct answer paragraph near the top of a guide that already ranks between positions 8 and 20.</li>
+<li>Add three contextual internal links from your best-performing posts to a feature page you want to rank.</li>
+<li>Replace a generic comparison table intro with one that names the buyer's decision criteria.</li>
+<li>Add a short FAQ block that answers questions pulled from your own sales calls.</li>
+</ul>
+<p>Run one experiment per page group per month. That cadence gives you around a dozen learnings a year, each tied to your own audience instead of generic advice.</p>
+
+<h2>Know when not to test</h2>
+<p>If a page has fewer than about 100 impressions a month, an experiment cannot tell you anything. Fix obvious problems directly: broken titles, thin content, missing internal links. Save testing for pages with enough visibility to measure. And when a result is ambiguous, do not rationalize it. Record "inconclusive," keep the change if it is clearly better for users, and move on.</p>
+
+<p>If you want a clean, consistent page structure to test against, the Ranked AI SEO landing kit gives you uniform templates, which makes control groups much easier to build.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/ranked-ai-seo-landing.jpeg" alt="Ranked — AI SEO &amp; Content Optimization Landing Kit" width="560" height="315"/>
+      <div><h3>Ranked — AI SEO &amp; Content Optimization Landing Kit</h3><p class="muted">A sharp, results-driven landing page for AI SEO and content optimization copilot products.</p>
+      <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Running SEO Experiments on a Small AI SaaS Site (Without Much Traffic)","description":"How to test title, content, and internal-link changes when you only get a few hundred clicks a month: page grouping, before/after windows, and honest ways to read noisy results.","datePublished":"2026-12-13","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>
