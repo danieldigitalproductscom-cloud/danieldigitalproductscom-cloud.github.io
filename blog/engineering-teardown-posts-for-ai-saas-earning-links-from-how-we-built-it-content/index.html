@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Engineering Teardown Posts for AI SaaS: Earning Links With "How We Built It" Content — Plinth</title>
+<meta name="description" content="How AI SaaS founders can write technical teardown posts on evals, latency, cost and architecture that engineers cite, link to and share, with a checklist for choosing topics and publishing them."/>
+<meta property="og:title" content="Engineering Teardown Posts for AI SaaS: Earning Links With "How We Built It" Content — Plinth"/>
+<meta property="og:description" content="How AI SaaS founders can write technical teardown posts on evals, latency, cost and architecture that engineers cite, link to and share, with a checklist for choosing topics and publishing them."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/engineering-teardown-posts-for-ai-saas-earning-links-from-how-we-built-it-content/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/engineering-teardown-posts-for-ai-saas-earning-links-from-how-we-built-it-content/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">5 min read · 2026-12-19</span>
+    <h1 class="post-title">Engineering Teardown Posts for AI SaaS: Earning Links With "How We Built It" Content</h1>
+    <div class="prose">
+<p>Most AI SaaS blogs publish "what is X" explainers that rank nowhere and earn no links. A different kind of post does better for technical products: a candid write-up of a real engineering problem you solved. Engineers link to these posts in docs, newsletters, forums and their own blogs, because they contain something a reader can reuse. This guide covers how to pick topics, structure the post and publish it so it works for search and for links.</p>
+
+<h2>Why teardown posts earn links</h2>
+<p>A link is a citation. People cite sources that contain specific, checkable detail they cannot easily get elsewhere. A post that says "we reduced p95 latency from 4.1s to 1.6s by caching tool-call results and streaming partial output" gives the reader a number, a method and a trade-off. A post that says "AI is transforming support" gives them nothing to cite. If your product has real users, you already own this kind of detail.</p>
+
+<h2>Topics that tend to work for AI products</h2>
+<ul>
+  <li><strong>Evaluation:</strong> how you built your eval set, what you score, how you handle disagreement between graders, and what surprised you.</li>
+  <li><strong>Cost and latency:</strong> routing between models, caching, batching, prompt trimming, and what each change saved.</li>
+  <li><strong>Failure modes:</strong> a real incident, such as a retrieval bug or a runaway agent loop, with root cause and the fix.</li>
+  <li><strong>Architecture decisions:</strong> why you chose a queue over synchronous calls, or a vector store over keyword search, including what you rejected.</li>
+  <li><strong>Migration stories:</strong> moving between model providers or frameworks, with the regressions you hit.</li>
+</ul>
+<p>Pick topics where you have first-hand data. If you would have to speculate, skip it.</p>
+
+<h2>Structure of a good teardown</h2>
+<ol>
+  <li><strong>The problem in one paragraph.</strong> State the symptom and why it mattered to users or margins.</li>
+  <li><strong>Constraints.</strong> Budget, team size, latency target, data sensitivity. Constraints make the solution believable.</li>
+  <li><strong>What you tried first.</strong> Include the approach that failed. Readers trust posts that admit dead ends.</li>
+  <li><strong>The solution, with numbers.</strong> Before and after figures, how you measured them, and sample size. If a measurement is rough, say so.</li>
+  <li><strong>Trade-offs and limits.</strong> Where the approach breaks, what it costs, and when you would not use it.</li>
+  <li><strong>What you would do differently.</strong> A short, honest close.</li>
+</ol>
+<p>Include a small code snippet, config sample or diagram where it helps. Keep snippets short enough to copy and make sure they actually run.</p>
+
+<h2>Be careful about what you disclose</h2>
+<p>Check each draft with whoever owns security and customer contracts. Do not publish customer names, prompts that contain customer data, secrets, internal hostnames or details that would help an attacker. Aggregate or anonymize numbers where needed. You can usually share the method without sharing the raw data.</p>
+
+<h2>Publish it so it can be found and cited</h2>
+<ul>
+  <li>Use a descriptive title that names the problem and the technique, not a clever pun. Engineers search for the symptom.</li>
+  <li>Put the key result near the top so a skimmer and a search snippet both get the point.</li>
+  <li>Give each major section its own heading with an anchor, so others can deep-link to a specific claim.</li>
+  <li>Add a visible author name with a short bio and link to the engineer who did the work.</li>
+  <li>Put the post on your main domain, in the same blog directory as your other content, rather than on a separate platform.</li>
+  <li>Link to the post from related docs and from your integrations or product pages where it is genuinely relevant.</li>
+  <li>Add a date and update the post, with a note, if the numbers change.</li>
+</ul>
+
+<h2>Distribute without spamming</h2>
+<p>Share the post where technical readers already discuss the topic: relevant Slack and Discord communities, a Show HN or subreddit post if the content stands on its own, and a short thread from the author's account. Read each community's rules first and disclose that you work at the company. Email the two or three newsletter writers or maintainers who covered the underlying problem, and tell them in one or two sentences what is new in your write-up. Do not ask for a link. If the post is useful, some will link on their own, and results vary.</p>
+
+<h2>Measure what happened</h2>
+<ul>
+  <li>New referring domains to the post, from your backlink tool or Search Console's links report.</li>
+  <li>Impressions and clicks for the problem-focused queries the post targets.</li>
+  <li>Referral traffic by source, using tagged links on your own shares.</li>
+  <li>Signups or docs visits from readers of the post, which often matter more than raw traffic.</li>
+</ul>
+<p>Review after six to eight weeks. A post that earns two or three genuine links from engineering blogs or docs is a good outcome for a small site.</p>
+
+<h2>A simple cadence</h2>
+<p>You do not need a weekly stream. One solid teardown per month or quarter, written by the person who built the thing, beats many shallow posts. Keep a running list of interesting problems as they happen, such as postmortems, benchmark runs and migration notes, so the raw material is already there when you sit down to write.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>Writing a product announcement and calling it a teardown.</li>
+  <li>Reporting results with no method, so no one can trust or cite them.</li>
+  <li>Hiding every trade-off to make the product look flawless.</li>
+  <li>Publishing it and never linking to it from anywhere on your own site.</li>
+</ul>
+
+<p>A teardown post also needs a landing page that can receive the traffic it brings. A developer-focused layout, such as the Forge devtools landing kit, has a code-first hero and terminal-style sections that suit engineer visitors. Swap in your own copy, links and real product details before you publish.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/forge-devtools-landing.jpeg" alt="Forge — Developer Tools &amp; API Landing Page Kit" width="560" height="315"/>
+      <div><h3>Forge — Developer Tools &amp; API Landing Page Kit</h3><p class="muted">A landing page tuned for developer tools, APIs, and infrastructure products.</p>
+      <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Engineering Teardown Posts for AI SaaS: Earning Links With \"How We Built It\" Content","description":"How AI SaaS founders can write technical teardown posts on evals, latency, cost and architecture that engineers cite, link to and share, with a checklist for choosing topics and publishing them.","datePublished":"2026-12-19","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>
