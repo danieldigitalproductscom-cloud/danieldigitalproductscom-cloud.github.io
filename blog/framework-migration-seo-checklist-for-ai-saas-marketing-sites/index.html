@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Framework Migration SEO Checklist for AI SaaS Marketing Sites — Plinth</title>
+<meta name="description" content="Moving your marketing site to a new framework or CMS without losing rankings: what to inventory, what must stay identical, how to test on staging and what to monitor for the first 30 days."/>
+<meta property="og:title" content="Framework Migration SEO Checklist for AI SaaS Marketing Sites — Plinth"/>
+<meta property="og:description" content="Moving your marketing site to a new framework or CMS without losing rankings: what to inventory, what must stay identical, how to test on staging and what to monitor for the first 30 days."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/framework-migration-seo-checklist-for-ai-saas-marketing-sites/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/framework-migration-seo-checklist-for-ai-saas-marketing-sites/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">6 min read · 2026-12-25</span>
+    <h1 class="post-title">Framework Migration SEO Checklist for AI SaaS Marketing Sites</h1>
+    <div class="prose">
+<p>Rebuilding a marketing site in a new framework is tempting: faster builds, nicer components, a CMS the team likes. It is also one of the easiest ways to lose organic traffic, because the new site can look identical while changing things search engines care about. The domain stays the same, so this is not a rebrand migration. The risk is quieter: URLs, rendered HTML, metadata and internal links all shift under you. Use this checklist before, during and after the switch.</p>
+
+<h2>Before: inventory what you have</h2>
+<p>Crawl the live site with a desktop crawler and export every indexable URL, along with its status code, title, meta description, canonical, H1, word count and internal link count. Join that with Search Console data (clicks and impressions per page over the last 16 months) and your analytics. The result is a spreadsheet that answers a key question: which pages actually earn traffic and conversions? Mark the top 20 percent as protected pages. These get manual review at every stage.</p>
+<p>Also record things that live outside page content: redirects configured in your host or CDN, robots.txt, sitemap structure, structured data types, hreflang annotations, and any custom headers such as caching or X-Robots-Tag rules. Frameworks rarely carry these over automatically.</p>
+
+<h2>Keep URLs identical unless you have a strong reason</h2>
+<p>The safest migration changes nothing about the address space. Match paths exactly, including trailing slash behavior and letter case. A framework default that adds or strips trailing slashes will quietly create redirects on every page, or worse, duplicate versions that both return 200. Decide on one convention, set it explicitly in the framework config, and test a sample of URLs with and without the slash.</p>
+<p>If you must change a URL, write a one-to-one 301 map from old to new, never a blanket redirect to the homepage. Keep these redirects for at least a year.</p>
+
+<h2>Verify the rendered HTML, not the browser view</h2>
+<p>This is where AI SaaS sites get hurt most. A modern framework can ship a page that looks perfect in a browser but delivers an empty shell to crawlers if content is fetched on the client. For every protected page, fetch the raw HTML with curl and check that the following are present without running JavaScript:</p>
+<ul>
+<li>The title tag, meta description and canonical URL</li>
+<li>The H1 and the main body copy, including pricing numbers and feature descriptions</li>
+<li>Internal links as real anchor tags with href attributes, not click handlers</li>
+<li>Structured data, if you used it before</li>
+<li>Open Graph and social preview tags</li>
+</ul>
+<p>Prefer static generation or server rendering for marketing pages. Reserve client-only rendering for the logged-in app. If a component such as a pricing toggle or tabbed feature list hides content until clicked, make sure the hidden text is still in the initial HTML.</p>
+
+<h2>Compare old and new on staging</h2>
+<p>Put the new site on a staging URL that is blocked from indexing, and block it properly: password protection or an IP allowlist is more reliable than a robots rule alone, because staging URLs leak through links and get indexed anyway. Then crawl staging with the same settings as production and diff the two exports. Look for:</p>
+<ul>
+<li>Titles, descriptions and H1s that changed unintentionally</li>
+<li>Pages missing from the new crawl</li>
+<li>Canonicals pointing at the staging hostname, a classic launch-day mistake</li>
+<li>Noindex tags left over from development</li>
+<li>Large drops in word count or internal links on any protected page</li>
+</ul>
+<p>Fix every difference you did not intend. Treat the diff as a release gate, not a suggestion.</p>
+
+<h2>Check performance, not just parity</h2>
+<p>A new framework can make pages heavier even while making development nicer. Run field-style checks on your key templates for Largest Contentful Paint, layout shift and interaction responsiveness. Watch for large JavaScript bundles on pages that need almost none, unoptimized hero images and web fonts that block rendering. A migration that makes the site slower is a regression, even if rankings hold for a while.</p>
+
+<h2>Launch day mechanics</h2>
+<ol>
+<li>Pick a low-traffic window and avoid launching alongside a product announcement, so you can attribute any change to the migration.</li>
+<li>Remove the staging noindex and password only on the staging copy that you are retiring, and confirm production has neither.</li>
+<li>Deploy, then immediately fetch robots.txt, the sitemap and five protected pages from outside your network.</li>
+<li>Submit the sitemap again in Search Console and request indexing for the homepage and pricing page.</li>
+<li>Keep the old build available and rollback-ready for at least a week.</li>
+</ol>
+
+<h2>The first 30 days</h2>
+<p>Check Search Console daily during week one. The reports that matter are Pages (indexed versus not indexed, and new reasons appearing), Crawl stats (response times, errors, and total requests) and Performance filtered to your protected pages. Some ranking movement is normal for a few days. A sustained decline on a handful of pages points to a specific cause, usually a changed title, lost internal links, a canonical problem or slower rendering, so compare that page against your pre-migration row in the inventory.</p>
+<p>Also re-crawl the live site weekly for a month and look for broken internal links, redirect chains and soft 404s. Update internal links to point at final URLs rather than relying on redirects.</p>
+
+<h2>What not to change at the same time</h2>
+<p>Resist bundling a copy rewrite, a new navigation, a redesign of the pricing page and a new analytics setup into the same launch. Each of those can affect rankings and conversion on its own. If several changes ship at once, you will not know which one caused a drop. Migrate for parity first, then improve in small, measurable steps.</p>
+
+<p>If you want a starting layout that is plain, crawlable HTML with no rendering surprises, the Nebula AI SaaS landing kit is a reasonable reference. Whatever you choose, treat the migration as a controlled change: inventory, match, test, launch and monitor.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/nebula-ai-saas-landing.jpeg" alt="Nebula — AI SaaS Landing Page Kit" width="560" height="315"/>
+      <div><h3>Nebula — AI SaaS Landing Page Kit</h3><p class="muted">A polished, conversion-focused landing page for AI / SaaS startups. Dark, modern, responsive, zero build step.</p>
+      <a href="https://digitaldaniel6.gumroad.com/l/nwfws" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Framework Migration SEO Checklist for AI SaaS Marketing Sites","description":"Moving your marketing site to a new framework or CMS without losing rankings: what to inventory, what must stay identical, how to test on staging and what to monitor for the first 30 days.","datePublished":"2026-12-25","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>

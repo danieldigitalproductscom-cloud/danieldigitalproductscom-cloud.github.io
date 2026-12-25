@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Fixing "Crawled – Currently Not Indexed" and "Discovered – Currently Not Indexed" on AI SaaS Sites — Plinth</title>
+<meta name="description" content="What the two most common Search Console indexing statuses actually mean, how to diagnose each one, and a prioritized checklist for getting genuinely useful SaaS pages indexed."/>
+<meta property="og:title" content="Fixing "Crawled – Currently Not Indexed" and "Discovered – Currently Not Indexed" on AI SaaS Sites — Plinth"/>
+<meta property="og:description" content="What the two most common Search Console indexing statuses actually mean, how to diagnose each one, and a prioritized checklist for getting genuinely useful SaaS pages indexed."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/fixing-crawled-currently-not-indexed-pages-for-ai-saas-sites/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/fixing-crawled-currently-not-indexed-pages-for-ai-saas-sites/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">6 min read · 2026-12-03</span>
+    <h1 class="post-title">Fixing "Crawled – Currently Not Indexed" and "Discovered – Currently Not Indexed" on AI SaaS Sites</h1>
+    <div class="prose">
+<p>Open the Pages report in Google Search Console and you will probably see two statuses that worry founders: "Crawled – currently not indexed" and "Discovered – currently not indexed". They sound similar, but they point to different problems and need different fixes. Neither is a penalty. Both are Google telling you it is not yet convinced a URL deserves a place in the index. This guide explains how to tell them apart and what to do about each.</p>
+
+<h2>1. Know what each status means</h2>
+<ul>
+  <li><strong>Discovered – currently not indexed:</strong> Google knows the URL exists, usually from your sitemap or a link, but has not crawled it yet. The usual causes are low perceived priority, a weak internal link signal, or a site that is too new or too slow for Google to spend crawl effort on.</li>
+  <li><strong>Crawled – currently not indexed:</strong> Google fetched the page, read it and chose not to index it. This is almost always a quality or duplication judgment, not a technical failure.</li>
+</ul>
+<p>Treat the second status as the more serious signal about your content, and the first as a signal about your site structure and authority.</p>
+
+<h2>2. Start by sorting the affected URLs</h2>
+<p>Export the list from Search Console and group the URLs by type: blog posts, feature pages, programmatic or templated pages, filtered or parameter URLs, user-generated pages, and tag or archive pages. Patterns show up quickly. If 90 percent of the affected URLs come from one template, you have a template problem. If they are scattered across hand-written pages, you have individual content problems. Do not try to fix them one by one before you know which situation you are in.</p>
+
+<h2>3. Remove URLs that should never have been indexable</h2>
+<p>Many of these URLs are not worth indexing, and the right fix is to stop offering them to Google. Common examples on SaaS sites:</p>
+<ul>
+  <li>URLs with tracking or session parameters. Use canonical tags pointing to the clean URL.</li>
+  <li>Internal search results, login-adjacent pages, thank-you pages and staging paths. Use <code>noindex</code> where appropriate, and do not also block them in robots.txt, because Google cannot see a noindex tag on a page it is not allowed to fetch.</li>
+  <li>Empty or near-empty tag, author and pagination archives.</li>
+  <li>Old campaign pages that duplicate a newer page. Redirect or consolidate them.</li>
+</ul>
+<p>Also remove these URLs from your XML sitemap. A sitemap should list only canonical, indexable pages that return a 200 status. A sitemap full of URLs you do not want indexed muddies the signal about the ones you do.</p>
+
+<h2>4. Diagnose "Crawled – currently not indexed" as a content problem</h2>
+<p>For pages that deserve to be indexed, ask honest questions about each one:</p>
+<ul>
+  <li><strong>Is it thin?</strong> A 150-word feature page with a screenshot and a button adds little. Add real detail: how it works, who it is for, limitations, an example, pricing context.</li>
+  <li><strong>Is it a near-duplicate?</strong> Ten industry pages that swap a single noun are the classic case. Give each one genuinely different content, such as industry-specific workflows, objections and examples, or merge them into one stronger page.</li>
+  <li><strong>Does it answer a real query?</strong> Check whether the page matches what searchers expect to find. A glossary-style page that targets a purchase-intent keyword will often struggle.</li>
+  <li><strong>Is the main content visible without JavaScript?</strong> Use the URL Inspection tool's rendered HTML view to confirm the text appears. If your framework renders the body only on the client, Google may see a shell.</li>
+  <li><strong>Is it better than what already ranks?</strong> If your page is a weaker rewording of existing results, there is little reason to index it.</li>
+</ul>
+<p>Improving the page matters more than requesting reindexing. Repeatedly clicking Request Indexing on an unchanged page does not help.</p>
+
+<h2>5. Diagnose "Discovered – currently not indexed" as a structure and authority problem</h2>
+<p>When Google has not even crawled the URL, work on the signals that tell it the page matters:</p>
+<ul>
+  <li><strong>Add internal links.</strong> Link to the page from your navigation, related articles, hub pages and relevant feature pages, using descriptive anchor text. A page that sits only in the sitemap is a weak candidate.</li>
+  <li><strong>Reduce click depth.</strong> Pages more than three or four clicks from the homepage are crawled less often.</li>
+  <li><strong>Check server health.</strong> In the Crawl Stats report, look for slow response times, 5xx errors and spikes in failures. If your server is slow, Google throttles its crawling.</li>
+  <li><strong>Trim the volume.</strong> Publishing hundreds of pages at once on a young domain tends to leave many in the discovered queue. Release fewer, better pages, then expand as indexing keeps pace.</li>
+  <li><strong>Earn a few relevant external links.</strong> Even modest mentions from credible sites help raise the priority of a new domain.</li>
+</ul>
+
+<h2>6. Use URL Inspection correctly</h2>
+<p>For any single URL, the URL Inspection tool shows whether it is indexed, which canonical Google selected, when it was last crawled, and the rendered page. Two checks matter most. First, compare "User-declared canonical" with "Google-selected canonical". If Google picked a different URL, it considers your page a duplicate of that one. Second, use "Test live URL" to confirm the page is fetchable and renders properly. Request indexing sparingly, only after you have changed something meaningful, and expect days rather than hours.</p>
+
+<h2>7. Be patient, then measure properly</h2>
+<p>Indexing changes take time. After you make fixes, wait two to four weeks before judging them, and compare like with like. Track these over time:</p>
+<ul>
+  <li>The count of indexed versus not-indexed pages in the Pages report.</li>
+  <li>The ratio of indexed pages to pages in your sitemap.</li>
+  <li>Impressions for the pages you fixed, in the Performance report.</li>
+</ul>
+<p>Some URLs will stay unindexed no matter what you do, and that is normal. The goal is not 100 percent. It is that the pages which matter for revenue, such as pricing, core feature pages, use cases and your best guides, are indexed and ranking.</p>
+
+<h2>A prioritized checklist</h2>
+<ol>
+  <li>Export the affected URLs and group them by template or type.</li>
+  <li>Remove or noindex pages that should not be in the index, and clean the sitemap.</li>
+  <li>Consolidate or redirect near-duplicate pages.</li>
+  <li>Expand thin pages with specific, original detail.</li>
+  <li>Confirm the main content renders without relying on client-side JavaScript.</li>
+  <li>Add contextual internal links to the pages you want indexed.</li>
+  <li>Check Crawl Stats for server problems.</li>
+  <li>Wait, then re-measure.</li>
+</ol>
+
+<p>Starting with a clean, fast, server-rendered page structure makes every one of these steps easier. The Nebula AI SaaS landing kit offers a plain HTML layout that renders fully without JavaScript, which you can adapt for feature and use-case pages. Replace any sample copy with your own accurate content before publishing.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/nebula-ai-saas-landing.jpeg" alt="Nebula — AI SaaS Landing Page Kit" width="560" height="315"/>
+      <div><h3>Nebula — AI SaaS Landing Page Kit</h3><p class="muted">A polished, conversion-focused landing page for AI / SaaS startups. Dark, modern, responsive, zero build step.</p>
+      <a href="https://digitaldaniel6.gumroad.com/l/nwfws" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fixing \"Crawled – Currently Not Indexed\" and \"Discovered – Currently Not Indexed\" on AI SaaS Sites","description":"What the two most common Search Console indexing statuses actually mean, how to diagnose each one, and a prioritized checklist for getting genuinely useful SaaS pages indexed.","datePublished":"2026-12-03","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>

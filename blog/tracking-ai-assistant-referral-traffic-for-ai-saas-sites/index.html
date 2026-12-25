@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tracking Traffic From ChatGPT, Perplexity and Other AI Assistants on Your SaaS Site — Plinth</title>
+<meta name="description" content="How to find, segment and measure visits and signups that arrive from AI assistants: referrer patterns, UTM behavior, analytics channel groups, server-log checks and honest attribution limits."/>
+<meta property="og:title" content="Tracking Traffic From ChatGPT, Perplexity and Other AI Assistants on Your SaaS Site — Plinth"/>
+<meta property="og:description" content="How to find, segment and measure visits and signups that arrive from AI assistants: referrer patterns, UTM behavior, analytics channel groups, server-log checks and honest attribution limits."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/tracking-ai-assistant-referral-traffic-for-ai-saas-sites/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/tracking-ai-assistant-referral-traffic-for-ai-saas-sites/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">6 min read · 2026-11-29</span>
+    <h1 class="post-title">Tracking Traffic From ChatGPT, Perplexity and Other AI Assistants on Your SaaS Site</h1>
+    <div class="prose">
+<p>More buyers now ask an AI assistant which tools to try before they ever open a search engine. Some of those answers include links, and some of those links send visitors to your site. If you do not separate this traffic, it disappears into "direct" or "referral" and you cannot tell whether your content is being cited or whether those visitors convert. This guide covers how to measure it with what you already have, and where the data will stay incomplete.</p>
+
+<h2>1. Understand what you can and cannot see</h2>
+<p>AI assistants send visitors in three different ways, and each leaves a different trace:</p>
+<ul>
+  <li><strong>Clicked citation links</strong> from a web interface usually carry a referrer such as <code>chatgpt.com</code>, <code>perplexity.ai</code>, <code>gemini.google.com</code>, <code>copilot.microsoft.com</code> or <code>claude.ai</code>. These are measurable.</li>
+  <li><strong>Links that carry a tracking parameter.</strong> Some assistants append a source parameter (for example <code>utm_source=chatgpt.com</code>) to outbound links. Behavior changes over time, so check your own data rather than assuming.</li>
+  <li><strong>Copy-and-paste visits.</strong> A user reads your brand name in an answer, then types it into the address bar or searches for it. This shows up as direct or branded organic traffic, and no referrer will ever reveal it.</li>
+</ul>
+<p>The third group is often the largest. Treat referrer-based numbers as a floor, not a total.</p>
+
+<h2>2. Build a custom channel group in your analytics</h2>
+<p>Default channel groupings put assistant visits under "Referral" next to everything else. Create a separate channel so the trend is visible at a glance.</p>
+<ol>
+  <li>Open your analytics tool's channel or source grouping settings.</li>
+  <li>Add a rule that matches the session source against a list of assistant hostnames. A regular expression works well: <code>chatgpt.com|perplexity.ai|gemini.google.com|copilot.microsoft.com|claude.ai|you.com|phind.com</code>.</li>
+  <li>Place this rule <em>above</em> the generic referral rule so it takes priority.</li>
+  <li>Name the channel something plain, such as "AI assistants".</li>
+</ol>
+<p>Review the list every quarter. New assistants and domain changes appear regularly, and your regex will silently miss them. A quick check: sort your referral report by sessions and look for unfamiliar hostnames with human-looking engagement.</p>
+
+<h2>3. Check landing pages, not just totals</h2>
+<p>The most useful report is landing page by AI-assistant channel. It tells you which URLs assistants actually send people to. Common patterns:</p>
+<ul>
+  <li><strong>Comparison and alternatives pages</strong> receive visits because assistants answer "X vs Y" questions.</li>
+  <li><strong>Pricing pages</strong> receive visits when a user asked what a tool costs.</li>
+  <li><strong>Documentation and glossary pages</strong> receive visits because they answer a precise factual question.</li>
+  <li><strong>The home page</strong> receives most brand-name mentions.</li>
+</ul>
+<p>If a page earns citations but has a weak next step, fix that page first. A glossary entry that gets AI-referred visitors but offers no path to the product is wasted traffic.</p>
+
+<h2>4. Tag the links you control</h2>
+<p>For links you place yourself, such as your profile on a directory, an answer you post in a community, or a PDF you share, use consistent UTM parameters so they are never confused with assistant traffic. Do not add UTM parameters to your own internal links; they overwrite the original source and corrupt attribution. Keep a short naming convention (lowercase, hyphenated, one source name per platform) and record it in a shared document.</p>
+
+<h2>5. Add a self-reported attribution question</h2>
+<p>Referrer data misses the copy-and-paste visits, so ask. Add one optional field to your signup or demo form: "How did you hear about us?" with a free-text box and a few options, including "AI assistant (ChatGPT, Perplexity, etc.)". Free text is more valuable than a dropdown because people write things like "asked ChatGPT for CRMs for small agencies", which reveals the exact question your product is being recommended for.</p>
+<p>Review these answers monthly. Compare the self-reported count to the referrer-based count; the gap is a rough estimate of how much hidden assistant influence you have.</p>
+
+<h2>6. Use server logs to confirm crawlers and human visits are separate</h2>
+<p>Assistant crawlers and user-triggered fetchers are different from human visitors. Your analytics script will not record bot requests, but your server or CDN logs will. Look for user-agent strings published by the assistant vendors, and confirm they can fetch the pages you want cited. If a key page returns an error, a login wall or a blocked response to those agents, it cannot be quoted. Cross-check against your robots rules before drawing conclusions, and remember that user agents can be spoofed, so rely on the vendor's documented IP ranges where they publish them.</p>
+
+<h2>7. Measure outcomes, not just sessions</h2>
+<p>AI-referred visitors often behave differently: fewer pageviews, higher intent, or a quick bounce after getting the answer they came for. Judge them on conversion, not engagement time. Track at least:</p>
+<ul>
+  <li>Sessions and new users from the AI assistants channel.</li>
+  <li>Signup or demo-request rate compared with organic search.</li>
+  <li>Activation rate for signups attributed to the channel.</li>
+  <li>Branded search impressions in Search Console, which often rise when assistants mention you.</li>
+</ul>
+<p>With small volumes, avoid declaring winners. Ten sessions with two signups is an anecdote. Aggregate over a quarter before changing strategy.</p>
+
+<h2>8. Turn findings into content decisions</h2>
+<p>Once you see which pages assistants send people to, act on it:</p>
+<ul>
+  <li>Keep those pages accurate and dated. State current pricing, supported integrations and limits plainly.</li>
+  <li>Add concise, factual summaries near the top so the page can be quoted without distortion.</li>
+  <li>Fill gaps: if people self-report asking assistants a question you do not answer, write the page that answers it.</li>
+  <li>Make sure every cited page has a clear, relevant next step.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li>Reading "direct" traffic growth as proof of assistant influence without any supporting signal.</li>
+  <li>Adding UTM parameters to internal links.</li>
+  <li>Building a regex once and never updating it.</li>
+  <li>Reporting percentages on tiny samples.</li>
+  <li>Assuming a referrer-less visit is a bot.</li>
+</ul>
+
+<h2>Checklist</h2>
+<ul>
+  <li>Custom "AI assistants" channel placed above generic referral.</li>
+  <li>Landing-page report segmented by that channel.</li>
+  <li>Consistent UTM convention for links you place yourself.</li>
+  <li>Self-reported attribution field on signup or demo forms.</li>
+  <li>Log check that cited pages are fetchable.</li>
+  <li>Quarterly review of hostnames and results.</li>
+</ul>
+
+<p>If you are building the dashboard for this, the Lumen analytics landing kit shows a metrics-band layout you can adapt for presenting results. Replace any sample figures with your own measured data.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/lumen-analytics-landing.jpeg" alt="Lumen — Analytics SaaS Landing Page Kit" width="560" height="315"/>
+      <div><h3>Lumen — Analytics SaaS Landing Page Kit</h3><p class="muted">A data-forward landing page for analytics and BI SaaS products.</p>
+      <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tracking Traffic From ChatGPT, Perplexity and Other AI Assistants on Your SaaS Site","description":"How to find, segment and measure visits and signups that arrive from AI assistants: referrer patterns, UTM behavior, analytics channel groups, server-log checks and honest attribution limits.","datePublished":"2026-11-29","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>

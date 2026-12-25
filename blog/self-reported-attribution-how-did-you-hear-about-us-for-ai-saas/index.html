@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Self-Reported Attribution for AI SaaS: Using "How Did You Hear About Us?" to See What Analytics Misses — Plinth</title>
+<meta name="description" content="How AI SaaS founders add a self-reported attribution question to signup and demo forms, analyze the answers, and use them to find the dark-social, podcast, AI-assistant and word-of-mouth channels that analytics reports as direct traffic."/>
+<meta property="og:title" content="Self-Reported Attribution for AI SaaS: Using "How Did You Hear About Us?" to See What Analytics Misses — Plinth"/>
+<meta property="og:description" content="How AI SaaS founders add a self-reported attribution question to signup and demo forms, analyze the answers, and use them to find the dark-social, podcast, AI-assistant and word-of-mouth channels that analytics reports as direct traffic."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/self-reported-attribution-how-did-you-hear-about-us-for-ai-saas/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/self-reported-attribution-how-did-you-hear-about-us-for-ai-saas/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">5 min read · 2026-12-23</span>
+    <h1 class="post-title">Self-Reported Attribution for AI SaaS: Using "How Did You Hear About Us?" to See What Analytics Misses</h1>
+    <div class="prose">
+<p>Open your analytics and look at the "direct" bucket. For most early-stage AI SaaS products it is the largest source of signups, and it tells you nothing. Buyers who hear about you in a private Slack, a podcast, a ChatGPT answer or a colleague's screen share do not arrive with a referrer. They type your name into a browser or search it, and your tools file them under direct or branded organic. A single optional form field recovers a surprising amount of that lost signal.</p>
+
+<h2>Why click-based attribution undercounts you</h2>
+<p>Last-click tools record the final visit, not the reason someone showed up. Several channels that matter a lot for AI products are almost invisible to them:</p>
+<ul>
+<li><strong>Dark social:</strong> links and recommendations shared in DMs, group chats, Slack and Discord communities.</li>
+<li><strong>Podcasts and newsletters:</strong> listeners rarely click a tracking link; they search the name later.</li>
+<li><strong>AI assistants:</strong> some answers cite you with a link, but many just mention your name.</li>
+<li><strong>Conference talks, videos and word of mouth:</strong> no click at all.</li>
+</ul>
+<p>The result is that SEO, content and community work gets undervalued when it drives branded searches, and you may cut the channels that are actually working.</p>
+
+<h2>Add the question in the right place</h2>
+<p>Put "How did you hear about us?" on the signup form or the demo request form, not in a later survey. Response rates are far higher when the question appears at the moment of intent. Keep it to one field and make it optional so you do not hurt conversion. Test it: if completion of the form drops noticeably, move the question to the first screen after signup or the thank-you page instead.</p>
+<p>A free-text box works better than a dropdown alone. A dropdown forces buyers to pick from your guesses and encourages lazy answers like "Google". Free text surfaces the real answer: "Lenny's newsletter", "my cofounder sent it", "saw you in a Claude answer". If you want clean reporting, offer a free-text field and have a teammate tag the answers afterward.</p>
+
+<h2>Free text first, categories second</h2>
+<p>For the first 100 to 200 responses, read every answer and build your own category list from what people actually say. A workable starting set looks like this:</p>
+<ul>
+<li>Search engine (Google, Bing)</li>
+<li>AI assistant (ChatGPT, Claude, Perplexity, Gemini)</li>
+<li>Colleague or friend</li>
+<li>Social post (LinkedIn, X, Reddit, Hacker News)</li>
+<li>Podcast, newsletter or YouTube</li>
+<li>Community (Slack, Discord, forum)</li>
+<li>Directory or review site</li>
+<li>Event or webinar</li>
+<li>Other</li>
+</ul>
+<p>Once the categories stabilize, you can switch to a dropdown with an "Other, please specify" free-text option. Keep the free-text option permanently; new channels appear faster than you will update a list.</p>
+
+<h2>Store the answer next to the tracked source</h2>
+<p>Save the self-reported answer as a field on the user or lead record in your CRM or product database, alongside the UTM parameters and referrer captured at signup. Do not overwrite one with the other. The most useful analysis is the comparison between the two:</p>
+<ul>
+<li>Signups tracked as <em>direct</em> that say "podcast" tell you which show is working.</li>
+<li>Signups tracked as <em>Google organic</em> that say "a colleague told me" were really referrals who searched your name, which means your branded results matter.</li>
+<li>Signups that mention an AI assistant show demand you can try to grow through clearer, citable content.</li>
+</ul>
+
+<h2>Analyze it monthly, not daily</h2>
+<p>With early-stage volume, small numbers swing wildly. Review the answers once a month, grouped into your categories, and look at three things:</p>
+<ol>
+<li><strong>Share by channel:</strong> what fraction of answered responses each category represents.</li>
+<li><strong>Quality by channel:</strong> activation rate, trial-to-paid conversion and revenue per self-reported category. A channel with fewer signups but twice the paid conversion deserves more attention.</li>
+<li><strong>Gap versus tracked data:</strong> how many "direct" and "organic" signups were actually something else.</li>
+</ol>
+<p>Be honest about bias. Not everyone answers, people forget where they first heard of you, and recent touchpoints are over-reported. Treat the results as directional evidence that complements your analytics, not a replacement for it.</p>
+
+<h2>Turn answers into decisions</h2>
+<p>The point is to act on what you learn. If podcasts keep appearing, pitch more shows and give each episode a memorable vanity URL you can mention aloud. If "a colleague" is common, build a simple share or invite flow and a referral page. If AI assistants appear, check what those assistants say about you, make sure your pricing, use cases and comparison pages are clear and quotable, and track that referral traffic separately. If a directory keeps coming up, improve your listing there.</p>
+<p>Also use the data to protect what works. A blog post that never shows up in last-click reports but is mentioned in free text by buyers is worth keeping and refreshing, even if its direct conversions look weak.</p>
+
+<h2>Privacy and practical details</h2>
+<ul>
+<li>Do not require the answer. Optional fields avoid friction and avoid collecting data people do not want to give.</li>
+<li>Tell users how the answer is used if your privacy policy requires it, and do not combine it with other data in surprising ways.</li>
+<li>Strip out sensitive text if people write personal details into the free-text box.</li>
+<li>Keep the label short and neutral, such as "How did you first hear about us?". Leading wording skews results.</li>
+<li>Do not put a marketing pitch in the question or use it as a lead-qualification gate.</li>
+</ul>
+
+<h2>A simple setup checklist</h2>
+<ul>
+<li>One optional free-text field on signup and demo forms.</li>
+<li>The answer saved to your CRM or database next to UTM and referrer data.</li>
+<li>A tagged category list built from the first 100 to 200 real answers.</li>
+<li>A monthly review comparing self-reported and tracked sources.</li>
+<li>Activation and paid conversion reported by self-reported channel.</li>
+<li>One concrete action per month based on what the answers show.</li>
+</ul>
+
+<p>Self-reported attribution costs almost nothing to run and often reveals that your best channels are the ones your dashboard cannot see. It works best on a page that already converts, so start with a clean signup path. A launch-ready layout such as the Nebula AI SaaS landing kit gives you a signup section and thank-you flow where the question fits naturally.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/nebula-ai-saas-landing.jpeg" alt="Nebula — AI SaaS Landing Page Kit" width="560" height="315"/>
+      <div><h3>Nebula — AI SaaS Landing Page Kit</h3><p class="muted">A polished, conversion-focused landing page for AI / SaaS startups. Dark, modern, responsive, zero build step.</p>
+      <a href="https://digitaldaniel6.gumroad.com/l/nwfws" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-Reported Attribution for AI SaaS: Using \"How Did You Hear About Us?\" to See What Analytics Misses","description":"How AI SaaS founders add a self-reported attribution question to signup and demo forms, analyze the answers, and use them to find the dark-social, podcast, AI-assistant and word-of-mouth channels that analytics reports as direct traffic.","datePublished":"2026-12-23","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>
