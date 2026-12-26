@@ -167,11 +167,13 @@ https://danieldigitalproductscom-cloud.github.io/demo/dossier-ai-account-researc
 https://danieldigitalproductscom-cloud.github.io/demo/quasar-ai-data-labeling-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/anvil-ai-procurement-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/parapet-ai-data-loss-prevention-landing/
+https://danieldigitalproductscom-cloud.github.io/demo/kindle-ai-tutoring-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/nebula-ai-saas-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/ledger-fintech-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/pulse-mobile-app-landing/
 https://danieldigitalproductscom-cloud.github.io/demo/waitlist-launch-kit/
 https://danieldigitalproductscom-cloud.github.io/demo/atrium-agency-landing/
+https://danieldigitalproductscom-cloud.github.io/blog/model-launch-seo-ranking-when-a-new-ai-model-drops-for-ai-saas/
 https://danieldigitalproductscom-cloud.github.io/blog/framework-migration-seo-checklist-for-ai-saas-marketing-sites/
 https://danieldigitalproductscom-cloud.github.io/blog/bing-webmaster-tools-setup-for-ai-saas-sites/
 https://danieldigitalproductscom-cloud.github.io/blog/self-reported-attribution-how-did-you-hear-about-us-for-ai-saas/
