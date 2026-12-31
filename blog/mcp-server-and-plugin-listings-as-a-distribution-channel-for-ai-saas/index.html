@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MCP Server and Plugin Listings as a Distribution Channel for AI SaaS — Plinth</title>
+<meta name="description" content="How AI SaaS founders can publish an MCP server or assistant plugin, get it listed in the right directories, and turn those listings into signups, links and branded searches."/>
+<meta property="og:title" content="MCP Server and Plugin Listings as a Distribution Channel for AI SaaS — Plinth"/>
+<meta property="og:description" content="How AI SaaS founders can publish an MCP server or assistant plugin, get it listed in the right directories, and turn those listings into signups, links and branded searches."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://danieldigitalproductscom-cloud.github.io/blog/mcp-server-and-plugin-listings-as-a-distribution-channel-for-ai-saas/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://danieldigitalproductscom-cloud.github.io/blog/mcp-server-and-plugin-listings-as-a-distribution-channel-for-ai-saas/"/>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+</head><body><header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/"><span class="dot"></span>Plinth</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Free tools</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Updates</a>
+  </nav>
+  <a href="/#templates" class="btn btn-primary btn-sm">Browse templates</a>
+</div></header><main><article class="section"><div class="container narrow">
+    <a href="/blog/" class="muted back">← All guides</a>
+    <span class="eyebrow" style="margin-top:18px;display:inline-block">5 min read · 2026-12-18</span>
+    <h1 class="post-title">MCP Server and Plugin Listings as a Distribution Channel for AI SaaS</h1>
+    <div class="prose">
+<p>More buyers now ask an AI assistant to do something and let it pick the tool. If your product can be connected to those assistants, through an MCP server, a plugin or a similar integration, it can be found at the moment of need. Listings in registries and directories also create crawlable pages that link back to you. This guide covers how to approach it without wasting a month on something nobody installs.</p>
+
+<h2>First decide whether it fits your product</h2>
+<p>A connector makes sense when your product has actions or data an assistant could use: create a record, fetch a report, run a job, search a knowledge base. It makes little sense if your value is a purely visual interface. Ask three questions before you build anything:</p>
+<ol>
+  <li>Which three tasks would a customer plausibly ask an assistant to do with our product?</li>
+  <li>Can each task be done safely with a narrow permission, or does it need broad account access?</li>
+  <li>Do customers already request an API or integration? If nobody asks for the API, a connector will not be a hit either.</li>
+</ol>
+
+<h2>Start small and make the tools obvious</h2>
+<p>Ship a connector that does a few things well. Assistants choose tools based on names and descriptions, so write them like search copy for a model and a human at once:</p>
+<ul>
+  <li>Use verb-first, specific tool names such as <code>create_invoice_draft</code>, not <code>run</code> or <code>action1</code>.</li>
+  <li>Describe what each tool does, what inputs it needs and what it returns, in one or two plain sentences.</li>
+  <li>Return structured, compact results. Dumping a whole database row wastes the assistant's context and confuses it.</li>
+  <li>Make errors readable. "Project not found; call list_projects first" lets the assistant recover. A bare 500 does not.</li>
+</ul>
+
+<h2>Default to least privilege</h2>
+<p>Connectors let software act on behalf of a user, so security is part of the pitch. Prefer read-only scopes by default and require explicit opt-in for anything that writes, sends or deletes. Use OAuth with scoped tokens rather than asking users to paste a long-lived admin key. Log what the connector does, and show it to the customer. Say plainly in your docs what data leaves your system and what you store. Security reviewers will read this page, so write it for them.</p>
+
+<h2>Publish where people look</h2>
+<p>Registries and directories change quickly, so check the current list instead of trusting a stale blog post. In general, look at:</p>
+<ul>
+  <li>The official or community registry for the protocol or assistant you support.</li>
+  <li>Marketplace listings from the assistant vendors that accept third-party tools, where available.</li>
+  <li>Curated GitHub lists and package registries (npm or PyPI) for the server itself.</li>
+  <li>Your own integrations page, which you control and can rank.</li>
+</ul>
+<p>Read each listing's review rules before you submit. Some require a working demo, a privacy policy URL or a support contact. Meeting those up front avoids waiting weeks for a rejection.</p>
+
+<h2>Write the listing like a landing page</h2>
+<p>Most listings have a name, a short description and a longer body. Treat them as small landing pages:</p>
+<ol>
+  <li>Lead with the outcome: "Ask your assistant to summarize last week's failed workflow runs".</li>
+  <li>Show two or three example prompts that work, tested against the current version.</li>
+  <li>List the tools and the scopes each one needs.</li>
+  <li>Include setup steps a person can finish in under five minutes.</li>
+  <li>Link to a dedicated page on your site, not only the homepage.</li>
+</ol>
+
+<h2>Build the page on your own site</h2>
+<p>Create a page such as <code>/integrations/assistant-connector</code>. Cover what it does, the supported assistants, the permission model, setup steps, an FAQ and a changelog. This page is the canonical home you can point every listing to. It can rank for searches like "your product + MCP" or "your product + assistant", and it gives the listings something worth linking to. Keep headings specific, and add the page to your sitemap and your integrations index.</p>
+
+<h2>Measure what the channel actually does</h2>
+<p>Use UTM parameters on the link from each listing so analytics can separate registry visitors from other traffic. Track three things:</p>
+<ul>
+  <li>Visits and signups from each listing.</li>
+  <li>Connector installs or first authorized connections, if you can count them.</li>
+  <li>Active use: how many connected accounts call a tool in a given week.</li>
+</ul>
+<p>Installs without usage mean the tool descriptions or setup are off, not that you need more promotion. Fix those before submitting to more places.</p>
+
+<h2>Keep it maintained</h2>
+<ul>
+  <li>Version the connector and publish a short changelog for each release.</li>
+  <li>Update listings when you add or rename tools. Mismatched descriptions create failed calls.</li>
+  <li>Watch your support inbox and issue tracker for connector-specific questions and answer them quickly.</li>
+  <li>Retire tools you no longer support rather than leaving them broken.</li>
+</ul>
+
+<h2>What to avoid</h2>
+<ul>
+  <li>Do not promise capabilities the connector lacks. Assistants and users find out immediately.</li>
+  <li>Do not request broad scopes "just in case". It lowers approval odds and trust.</li>
+  <li>Do not spam several near-identical listings. Keep one canonical listing per registry.</li>
+  <li>Do not expect the listing alone to bring traffic. It is one distribution channel among several, and results vary.</li>
+</ul>
+
+<h2>A one-week plan</h2>
+<ol>
+  <li>Day 1: pick three tasks and write tool names and descriptions.</li>
+  <li>Days 2-3: build the narrow, read-first connector with scoped OAuth.</li>
+  <li>Day 4: test with real prompts, including failure cases, and fix error messages.</li>
+  <li>Day 5: publish the integration page and docs on your site.</li>
+  <li>Days 6-7: submit to the most relevant registry, tag links with UTMs and review the first usage data.</li>
+</ol>
+
+<p>The connector is only the front door; your site still has to explain the product and convert visitors. A clean integrations-focused page, such as the Orbit workflow automation landing kit, gives you a starting layout with an integrations band and a workflow mock. Replace the sample content with your real tools, scopes and setup steps before you publish.</p>
+</div>
+    <div class="inline-cta">
+      <img src="/assets/shots/orbit-ai-workflow-landing.jpeg" alt="Orbit — AI Workflow Automation Landing Kit" width="560" height="315"/>
+      <div><h3>Orbit — AI Workflow Automation Landing Kit</h3><p class="muted">A clean landing page for no-code AI workflow and automation builders.</p>
+      <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary" rel="noopener">Get the template — $24 →</a></div>
+    </div>
+  </div></article>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP Server and Plugin Listings as a Distribution Channel for AI SaaS","description":"How AI SaaS founders can publish an MCP server or assistant plugin, get it listed in the right directories, and turn those listings into signups, links and branded searches.","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Plinth"}}</script></main><section class="section"><div class="container"><div class="cta-band">
+  <h2>New templates + founder guides, in your inbox</h2>
+  <p class="muted">Follow on Gumroad — you'll get an email whenever a new template or guide drops. No spam, unfollow anytime.</p>
+  <a href="https://digitaldaniel6.gumroad.com" class="btn btn-primary btn-lg" rel="noopener">Follow for updates →</a>
+</div></div></section><footer class="footer"><div class="container foot-inner">
+  <div><a class="brand" href="/"><span class="dot"></span>Plinth</a>
+    <p class="muted" style="max-width:34ch;margin-top:10px">Launch-ready landing pages for AI & SaaS founders.</p></div>
+  <div class="foot-links">
+    <a href="/#templates">Templates</a><a href="/tools/headline-generator/">Headline generator</a>
+    <a href="/blog/">Guides</a><a href="https://digitaldaniel6.gumroad.com" rel="noopener">Get new drops</a>
+  </div>
+</div><div class="container foot-bottom">© 2026 Plinth. Built for founders who ship.</div></footer></body></html>
